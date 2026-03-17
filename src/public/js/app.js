@@ -997,11 +997,12 @@ function renderCfgColumns() {
   setupZone(zoneBoard,   false);
 }
 
-function addColumn() {
+function addColumn(isBacklog) {
   var usedColors = columns.map(function(c){ return c.color; });
   var color = COLOR_PALETTE.find(function(c){ return usedColors.indexOf(c)===-1; }) || COLOR_PALETTE[0];
   var newId = 'col_' + Date.now().toString(36);
-  columns.push({id: newId, label: 'Nuova colonna', color: color, isBacklog: false, status_category: 'todo'});
+  columns.push({id: newId, label: 'Nuova colonna', color: color, isBacklog: !!isBacklog, status_category: 'todo'});
+  _cfgLocalUpdate = true;
   saveConfig();
   renderBoard();
   render();

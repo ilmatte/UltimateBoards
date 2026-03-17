@@ -2426,11 +2426,15 @@ async function loadCards(){
         <div class="cfg-section-title">Colonne</div>
         <div class="cfg-zone-label">Backlog</div>
         <div class="cfg-zone" id="cfgZoneBacklog"></div>
-        <div class="cfg-zone-label" style="margin-top:12px">Board</div>
-        <div class="cfg-zone" id="cfgZoneBoard"></div>
-        <button class="btn-add-col" onclick="addColumn()">
+        <button class="btn-add-col" onclick="addColumn(true)" style="margin-top:6px">
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
-          Aggiungi colonna
+          Aggiungi al backlog
+        </button>
+        <div class="cfg-zone-label" style="margin-top:16px">Board</div>
+        <div class="cfg-zone" id="cfgZoneBoard"></div>
+        <button class="btn-add-col" onclick="addColumn(false)" style="margin-top:6px">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
+          Aggiungi alla board
         </button>
       </div>
 
