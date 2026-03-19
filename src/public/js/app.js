@@ -921,13 +921,25 @@ function renderCfgColumns() {
       zoneBoard.classList.remove('drag-over');
     });
 
-    // ── field events ──
+     // ── field events ──
     nameInp.addEventListener('input', function() {
-      columns[parseInt(nameInp.dataset.name)].label = nameInp.value;
+      var idx = parseInt(nameInp.dataset.name);
+      columns[idx].label = nameInp.value;
+
+      // Update board headers live without re-rendering the config UI (prevents losing focus)
+      var colEl = document.querySelector('.column[data-col="'+columns[idx].id+'"] .col-title');
+      if (colEl) colEl.textContent = nameInp.value;
+
+      // Early update selects (e.g. new card form) so the label stays in sync.
+      populateStatusSelects();
+    });
+
+    nameInp.addEventListener('blur', function() {
+      // Save config only when the user finishes editing the name.
       _cfgLocalUpdate = true;
       saveConfig();
-      renderBoard(); render(); populateStatusSelects();
     });
+
     swatch.addEventListener('click', function(e) {
       e.stopPropagation();
       openColorPop(parseInt(swatch.dataset.swatch), swatch);
