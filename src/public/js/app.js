@@ -917,8 +917,43 @@ function renderCfgColumns() {
       setTimeout(function(){ row.classList.add('dragging'); }, 0);
       e.dataTransfer.effectAllowed = 'move';
     });
+
+    row.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      if (cfgDragId === null) return;
+      row.classList.add('drag-over');
+    });
+    row.addEventListener('dragleave', function(e) {
+      if (!row.contains(e.relatedTarget)) row.classList.remove('drag-over');
+    });
+    row.addEventListener('drop', function(e) {
+      e.preventDefault();
+      row.classList.remove('drag-over');
+      if (cfgDragId === null) return;
+      var targetIdx = parseInt(row.dataset.idx, 10);
+      if (targetIdx === cfgDragId) return;
+
+      var source = columns[cfgDragId];
+      var target = columns[targetIdx];
+      if (source.isBacklog !== target.isBacklog) return; // only reorder within same section
+
+      // Reorder source into target position
+      var item = columns.splice(cfgDragId, 1)[0];
+      var insertIdx = targetIdx;
+      if (cfgDragId < targetIdx) insertIdx -= 1;
+      columns.splice(insertIdx, 0, item);
+
+      _cfgLocalUpdate = true;
+      saveConfig();
+      renderBoard();
+      render();
+      populateStatusSelects();
+      renderCfgColumns();
+    });
+
     row.addEventListener('dragend', function() {
       row.classList.remove('dragging');
+      row.classList.remove('drag-over');
       cfgDragId = null;
       zoneBacklog.classList.remove('drag-over');
       zoneBoard.classList.remove('drag-over');
