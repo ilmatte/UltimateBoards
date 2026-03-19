@@ -202,11 +202,11 @@ body.light .board-divider{background:linear-gradient(to bottom,transparent,rgba(
 .toggle-track.on .toggle-thumb{transform:translateX(18px)}
 
 /* COLUMNS CONFIG */
-.col-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}
+.col-row{display:flex;align-items:center;gap:8px;padding:8px;box-sizing:border-box;min-width:0;overflow:hidden;border-bottom:1px solid var(--border)}
 .col-row:last-child{border-bottom:none}
 .col-swatch{width:10px;height:10px;border-radius:50%;flex-shrink:0;cursor:pointer;border:2px solid transparent;transition:border-color .15s}
 .col-swatch:hover{border-color:var(--border-h)}
-.col-name-input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:inherit;font-size:13px;padding:5px 9px;outline:none;transition:border-color .15s}
+.col-name-input{flex:1;min-width:0;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:inherit;font-size:13px;padding:5px 9px;outline:none;transition:border-color .15s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .col-name-input:focus{border-color:var(--accent)}
 .col-row-badge{font-size:10px;color:var(--subtle);background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 6px;white-space:nowrap}
 .cfg-zone{border:1px solid var(--border);border-radius:var(--rs);padding:8px;min-height:48px;transition:border-color .2s,background .2s}
@@ -215,9 +215,9 @@ body.light .board-divider{background:linear-gradient(to bottom,transparent,rgba(
 .col-row[draggable]{cursor:grab}.col-row.dragging{opacity:.4}
 .col-cat-select{background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--muted);font-family:inherit;font-size:11px;padding:3px 7px;outline:none;cursor:pointer;transition:border-color .15s;-webkit-appearance:none;appearance:none}
 .col-cat-select:focus{border-color:var(--accent)}
-.col-del-btn{width:22px;height:22px;background:transparent;border:1px solid var(--border);border-radius:5px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);transition:color .1s,border-color .1s;flex-shrink:0}
-.col-del-btn:hover{color:#ff6b6b;border-color:#ff6b6b}
-.col-del-btn svg{width:10px;height:10px;pointer-events:none}
+.col-del-btn{box-sizing:border-box;width:22px;height:22px;background:transparent;border:1px solid var(--border);border-radius:5px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);transition:color .1s,border-color .1s,transform .12s;flex-shrink:0}
+.col-del-btn:hover{color:#ff6b6b;border-color:#ff6b6b;transform:scale(1.08)}
+.col-del-btn svg{width:8px;height:8px;pointer-events:none}
 .btn-add-col{display:flex;align-items:center;gap:6px;background:transparent;border:1px dashed var(--border);border-radius:var(--rs);padding:8px 14px;font-family:inherit;font-size:12px;color:var(--muted);cursor:pointer;margin-top:10px;transition:border-color .15s,color .15s}
 .btn-add-col:hover{border-color:var(--border-h);color:var(--text)}
 .btn-add-col svg{width:11px;height:11px}

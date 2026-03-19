@@ -858,7 +858,9 @@ function renderCfgColumns() {
     row.className  = 'col-row';
     row.draggable  = true;
     row.dataset.idx = idx;
-    var canDelete = !col.isBacklog && columns.filter(function(c){ return !c.isBacklog; }).length > 1;
+    // Show delete control for backlog and board columns when there is more than one column overall.
+    // Keep at least one backlog and one board column by guarding delete action later.
+    var canDelete = columns.length > 1;
 
     // drag handle hint
     var grip = document.createElement('div');
@@ -901,7 +903,8 @@ function renderCfgColumns() {
       delBtn.className   = 'col-del-btn';
       delBtn.dataset.del = idx;
       delBtn.title       = 'Rimuovi colonna';
-      delBtn.innerHTML   = '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg>';
+      // Keep the X icon fully inside the button border.
+      delBtn.innerHTML   = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="3" x2="9" y2="9"/><line x1="9" y1="3" x2="3" y2="9"/></svg>';
       row.appendChild(delBtn);
     } else {
       var sp = document.createElement('div'); sp.style.width = '22px';
@@ -952,7 +955,20 @@ function renderCfgColumns() {
     if (canDelete) {
       row.querySelector('[data-del]').addEventListener('click', function() {
         var i = parseInt(row.querySelector('[data-del]').dataset.del);
-        var colId = columns[i].id;
+        var col = columns[i];
+        var backlogCount = columns.filter(function(c){ return c.isBacklog; }).length;
+        var boardCount = columns.filter(function(c){ return !c.isBacklog; }).length;
+
+        if (col.isBacklog && backlogCount <= 1) {
+          showErr('Deve esserci almeno una colonna nel Backlog');
+          return;
+        }
+        if (!col.isBacklog && boardCount <= 1) {
+          showErr('Deve esserci almeno una colonna nella Board');
+          return;
+        }
+
+        var colId = col.id;
         var fallback = columns.find(function(c){ return c.isBacklog; }) || columns[0];
         cards.forEach(function(card){ if(card.status === colId) card.status = fallback.id; });
         columns.splice(i, 1);
