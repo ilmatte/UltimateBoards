@@ -5,9 +5,21 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "dev": "node --watch src/server.js",
+    "test": "npm run test:unit && npm run test:api && npm run test:e2e",
+    "test:unit": "jest --runInBand",
+    "test:api": "jest --runInBand --config jest.api.config.js",
+    "test:e2e": "start-server-and-test 'npm start' http://localhost:3000 'npx playwright test'"
   },
   "dependencies": {
     "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@testing-library/dom": "^8.0.0",
+    "@testing-library/jest-dom": "^5.0.0",
+    "jest": "^29.0.0",
+    "start-server-and-test": "^2.1.5",
+    "supertest": "^6.3.0"
   }
 }

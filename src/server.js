@@ -4,7 +4,7 @@ const path    = require('path');
 
 const app     = express();
 const PORT    = process.env.PORT || 3000;
-const DB_FILE = path.join(__dirname, '..', 'data', 'db.json');
+const DB_FILE = process.env.DB_FILE || path.join(__dirname, '..', 'data', 'db.json');
 
 var DEFAULT_CONFIG = {
   lightMode: false,
@@ -302,7 +302,11 @@ app.delete('/api/sprints/:id/goals/:goalId', function(req,res){
 });
 
 
-app.listen(PORT, function(){
-  console.log('Kanban server avviato su http://localhost:'+PORT);
-  console.log('Database: '+DB_FILE);
-});
+if (require.main === module) {
+  app.listen(PORT, function(){
+    console.log('Kanban server avviato su http://localhost:'+PORT);
+    console.log('Database: '+DB_FILE);
+  });
+}
+
+module.exports = app;
