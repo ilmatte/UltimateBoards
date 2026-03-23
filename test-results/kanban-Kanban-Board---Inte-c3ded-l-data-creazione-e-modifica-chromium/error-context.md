@@ -1,0 +1,188 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: Kanban
+      - generic [ref=e5]: Board
+    - generic [ref=e6]:
+      - generic [ref=e9]: Connesso
+      - generic [ref=e10]: 1 card
+      - button "Crea Sprint" [ref=e11] [cursor=pointer]:
+        - img [ref=e12]
+        - generic [ref=e14]: Crea Sprint
+      - button "Configurazione" [ref=e15] [cursor=pointer]:
+        - img [ref=e16]
+      - button "Nuova card" [ref=e19] [cursor=pointer]:
+        - img [ref=e20]
+        - text: Nuova card
+  - generic [ref=e22]:
+    - generic [ref=e23]:
+      - generic [ref=e24]:
+        - generic [ref=e27]: Updated Col 1774304887769
+        - generic [ref=e28]: "0"
+      - generic [ref=e30]: Nessuna card
+      - button "Aggiungi card" [ref=e31] [cursor=pointer]:
+        - img [ref=e32]
+        - text: Aggiungi card
+    - generic [ref=e34]:
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - generic [ref=e39]: To Do
+          - generic [ref=e40]: "1"
+        - generic [ref=e42]:
+          - generic [ref=e43]:
+            - generic [ref=e44]: "#YD4GTL"
+            - generic [ref=e45]: Info Panel Test
+          - generic "Elimina" [ref=e48] [cursor=pointer]:
+            - img
+        - button "Aggiungi card" [ref=e49] [cursor=pointer]:
+          - img [ref=e50]
+          - text: Aggiungi card
+      - generic [ref=e51]:
+        - generic [ref=e52]:
+          - generic [ref=e55]: In Progress
+          - generic [ref=e56]: "0"
+        - generic [ref=e58]: Nessuna card
+        - button "Aggiungi card" [ref=e59] [cursor=pointer]:
+          - img [ref=e60]
+          - text: Aggiungi card
+      - generic [ref=e61]:
+        - generic [ref=e62]:
+          - generic [ref=e65]: Done
+          - generic [ref=e66]: "0"
+        - generic [ref=e68]: Nessuna card
+        - button "Aggiungi card" [ref=e69] [cursor=pointer]:
+          - img [ref=e70]
+          - text: Aggiungi card
+  - generic:
+    - generic:
+      - generic:
+        - generic: Nuova card
+        - button:
+          - img
+      - generic:
+        - generic:
+          - generic: Titolo *
+          - textbox "Titolo della card...": Info Panel Test
+        - generic:
+          - generic: Descrizione
+          - textbox "Descrizione opzionale..."
+        - generic:
+          - generic: Stato
+          - generic:
+            - combobox:
+              - option "Updated Col 1774304887769"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "To Do" [selected]
+              - option "In Progress"
+              - option "Done"
+      - generic:
+        - button "Annulla"
+        - button "Salva":
+          - generic: Salva
+  - generic [ref=e73]:
+    - generic [ref=e74]:
+      - generic [ref=e75]:
+        - generic [ref=e76]:
+          - generic [ref=e77]: "#YD4GTL"
+          - generic "Clicca per modificare" [ref=e78]: Info Panel Test
+        - generic [ref=e81]: To Do
+      - button [ref=e82] [cursor=pointer]:
+        - img [ref=e83]
+    - generic [ref=e87]:
+      - generic [ref=e88]: Descrizione
+      - generic "Clicca per modificare" [ref=e89]: Nessuna descrizione
+    - generic [ref=e91]:
+      - button "History" [ref=e92] [cursor=pointer]:
+        - img [ref=e93]
+        - text: History
+      - button "Info" [active] [ref=e96] [cursor=pointer]:
+        - img [ref=e97]
+        - text: Info
+  - generic:
+    - generic:
+      - generic:
+        - generic: Aggiungi Sprint Goal
+        - button:
+          - img
+      - generic:
+        - generic:
+          - generic: Titolo *
+          - textbox "es. Migliorare le performance"
+        - generic:
+          - generic: Descrizione
+          - textbox "Descrizione opzionale..."
+      - generic:
+        - button "Annulla"
+        - button "Salva"
+  - generic:
+    - generic:
+      - generic:
+        - generic: Crea Sprint
+        - button:
+          - img
+      - generic:
+        - generic:
+          - generic: Nome sprint
+          - textbox "es. Sprint 1"
+        - generic:
+          - generic: Durata
+          - generic:
+            - button "Settimanale 7 giorni":
+              - text: Settimanale
+              - generic: 7 giorni
+            - button "Bisettimanale 14 giorni":
+              - text: Bisettimanale
+              - generic: 14 giorni
+            - button "Mensile 30 giorni":
+              - text: Mensile
+              - generic: 30 giorni
+        - generic:
+          - generic:
+            - generic: Data inizio
+            - textbox
+          - generic:
+            - generic: Data fine (calcolata)
+            - textbox [disabled]
+      - generic:
+        - button "Annulla"
+        - button "OK"
+  - generic:
+    - generic:
+      - generic:
+        - generic: Configurazione
+        - button:
+          - img
+      - generic:
+        - generic:
+          - generic: Aspetto
+          - generic:
+            - generic:
+              - img
+              - text: Tema chiaro
+        - generic:
+          - generic: Durata sprint predefinita
+          - generic:
+            - button "Settimanale 7 giorni":
+              - text: Settimanale
+              - generic: 7 giorni
+            - button "Bisettimanale 14 giorni":
+              - text: Bisettimanale
+              - generic: 14 giorni
+            - button "Mensile 30 giorni":
+              - text: Mensile
+              - generic: 30 giorni
+        - generic:
+          - generic: Colonne
+          - generic: Backlog
+          - button "Aggiungi al backlog":
+            - img
+            - text: Aggiungi al backlog
+          - generic: Board
+          - button "Aggiungi alla board":
+            - img
+            - text: Aggiungi alla board
+```

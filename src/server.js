@@ -301,6 +301,20 @@ app.delete('/api/sprints/:id/goals/:goalId', function(req,res){
   res.json({ok:true});
 });
 
+// RESET (per testing)
+app.post('/api/reset', function(req,res){
+  var db = readDB();
+  db.cards = [];
+  db.history = {};
+  db.sprints = [];
+  writeDB(db);
+  // Notify all clients to delete all cards (force reload)
+  clients.forEach(function(client) {
+    client.write('event: delete\ndata: {"id":"all"}\n\n');
+  });
+  res.json({ok:true, message:'Database resettato'});
+});
+
 
 if (require.main === module) {
   app.listen(PORT, function(){

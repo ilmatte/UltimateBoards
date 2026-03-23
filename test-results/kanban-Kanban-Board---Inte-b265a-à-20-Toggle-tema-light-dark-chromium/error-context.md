@@ -1,0 +1,239 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: Kanban
+      - generic [ref=e5]: Board
+    - generic [ref=e6]:
+      - generic [ref=e9]: Connesso
+      - generic [ref=e10]: 1 card
+      - button "Crea Sprint" [ref=e11] [cursor=pointer]:
+        - img [ref=e12]
+        - generic [ref=e14]: Crea Sprint
+      - button "Configurazione" [ref=e15] [cursor=pointer]:
+        - img [ref=e16]
+      - button "Nuova card" [ref=e19] [cursor=pointer]:
+        - img [ref=e20]
+        - text: Nuova card
+  - generic [ref=e22]:
+    - generic [ref=e23]:
+      - generic [ref=e24]:
+        - generic [ref=e27]: Updated Col 1774304550919
+        - generic [ref=e28]: "0"
+      - generic [ref=e30]: Nessuna card
+      - button "Aggiungi card" [ref=e31] [cursor=pointer]:
+        - img [ref=e32]
+        - text: Aggiungi card
+    - generic [ref=e34]:
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - generic [ref=e39]: To Do
+          - generic [ref=e40]: "1"
+        - generic [ref=e42]:
+          - generic [ref=e43]:
+            - generic [ref=e44]: "#TWFKDV"
+            - generic [ref=e45]: Card Status Test
+          - generic "Elimina" [ref=e48] [cursor=pointer]:
+            - img
+        - button "Aggiungi card" [ref=e49] [cursor=pointer]:
+          - img [ref=e50]
+          - text: Aggiungi card
+      - generic [ref=e51]:
+        - generic [ref=e52]:
+          - generic [ref=e55]: In Progress
+          - generic [ref=e56]: "0"
+        - generic [ref=e58]: Nessuna card
+        - button "Aggiungi card" [ref=e59] [cursor=pointer]:
+          - img [ref=e60]
+          - text: Aggiungi card
+      - generic [ref=e61]:
+        - generic [ref=e62]:
+          - generic [ref=e65]: Done
+          - generic [ref=e66]: "0"
+        - generic [ref=e68]: Nessuna card
+        - button "Aggiungi card" [ref=e69] [cursor=pointer]:
+          - img [ref=e70]
+          - text: Aggiungi card
+  - generic:
+    - generic:
+      - generic:
+        - generic: Nuova card
+        - button:
+          - img
+      - generic:
+        - generic:
+          - generic: Titolo *
+          - textbox "Titolo della card..."
+        - generic:
+          - generic: Descrizione
+          - textbox "Descrizione opzionale..."
+        - generic:
+          - generic: Stato
+          - generic:
+            - combobox:
+              - option "Updated Col 1774304550919" [selected]
+              - option "Nuova colonna"
+              - option "To Do"
+              - option "In Progress"
+              - option "Done"
+      - generic:
+        - button "Annulla"
+        - button "Salva":
+          - generic: Salva
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic "Clicca per modificare"
+          - button:
+            - img
+        - generic:
+          - generic:
+            - generic: Descrizione
+            - generic "Clicca per modificare"
+        - generic:
+          - generic:
+            - button "History":
+              - img
+              - text: History
+            - button "Info":
+              - img
+              - text: Info
+  - generic:
+    - generic:
+      - generic:
+        - generic: Aggiungi Sprint Goal
+        - button:
+          - img
+      - generic:
+        - generic:
+          - generic: Titolo *
+          - textbox "es. Migliorare le performance"
+        - generic:
+          - generic: Descrizione
+          - textbox "Descrizione opzionale..."
+      - generic:
+        - button "Annulla"
+        - button "Salva"
+  - generic:
+    - generic:
+      - generic:
+        - generic: Crea Sprint
+        - button:
+          - img
+      - generic:
+        - generic:
+          - generic: Nome sprint
+          - textbox "es. Sprint 1"
+        - generic:
+          - generic: Durata
+          - generic:
+            - button "Settimanale 7 giorni":
+              - text: Settimanale
+              - generic: 7 giorni
+            - button "Bisettimanale 14 giorni":
+              - text: Bisettimanale
+              - generic: 14 giorni
+            - button "Mensile 30 giorni":
+              - text: Mensile
+              - generic: 30 giorni
+        - generic:
+          - generic:
+            - generic: Data inizio
+            - textbox
+          - generic:
+            - generic: Data fine (calcolata)
+            - textbox [disabled]
+      - generic:
+        - button "Annulla"
+        - button "OK"
+  - generic [ref=e72]:
+    - generic [ref=e73]:
+      - generic [ref=e74]: Configurazione
+      - button [ref=e75] [cursor=pointer]:
+        - img [ref=e76]
+    - generic [ref=e79]:
+      - generic [ref=e80]:
+        - generic [ref=e81]: Aspetto
+        - generic [ref=e83]:
+          - img [ref=e84]
+          - text: Tema chiaro
+      - generic [ref=e92]:
+        - generic [ref=e93]: Durata sprint predefinita
+        - generic [ref=e94]:
+          - button "Settimanale 7 giorni" [ref=e95] [cursor=pointer]:
+            - text: Settimanale
+            - generic [ref=e96]: 7 giorni
+          - button "Bisettimanale 14 giorni" [ref=e97] [cursor=pointer]:
+            - text: Bisettimanale
+            - generic [ref=e98]: 14 giorni
+          - button "Mensile 30 giorni" [ref=e99] [cursor=pointer]:
+            - text: Mensile
+            - generic [ref=e100]: 30 giorni
+      - generic [ref=e101]:
+        - generic [ref=e102]: Colonne
+        - generic [ref=e103]: Backlog
+        - generic [ref=e104]:
+          - generic [ref=e105]:
+            - img [ref=e107]
+            - generic "Cambia colore" [ref=e114] [cursor=pointer]
+            - textbox [ref=e115]: Updated Col 1774304550919
+            - combobox "Status category" [ref=e116] [cursor=pointer]:
+              - option "To Do" [selected]
+              - option "In Progress"
+              - option "Done"
+            - button "Rimuovi colonna" [ref=e117] [cursor=pointer]:
+              - img
+          - generic [ref=e118]:
+            - img [ref=e120]
+            - generic "Cambia colore" [ref=e127] [cursor=pointer]
+            - textbox [ref=e128]: Nuova colonna
+            - combobox "Status category" [ref=e129] [cursor=pointer]:
+              - option "To Do" [selected]
+              - option "In Progress"
+              - option "Done"
+            - button "Rimuovi colonna" [ref=e130] [cursor=pointer]:
+              - img
+        - button "Aggiungi al backlog" [ref=e131] [cursor=pointer]:
+          - img [ref=e132]
+          - text: Aggiungi al backlog
+        - generic [ref=e133]: Board
+        - generic [ref=e134]:
+          - generic [ref=e135]:
+            - img [ref=e137]
+            - generic "Cambia colore" [ref=e144] [cursor=pointer]
+            - textbox [ref=e145]: To Do
+            - combobox "Status category" [ref=e146] [cursor=pointer]:
+              - option "To Do" [selected]
+              - option "In Progress"
+              - option "Done"
+            - button "Rimuovi colonna" [ref=e147] [cursor=pointer]:
+              - img
+          - generic [ref=e148]:
+            - img [ref=e150]
+            - generic "Cambia colore" [ref=e157] [cursor=pointer]
+            - textbox [ref=e158]: In Progress
+            - combobox "Status category" [ref=e159] [cursor=pointer]:
+              - option "To Do"
+              - option "In Progress" [selected]
+              - option "Done"
+            - button "Rimuovi colonna" [ref=e160] [cursor=pointer]:
+              - img
+          - generic [ref=e161]:
+            - img [ref=e163]
+            - generic "Cambia colore" [ref=e170] [cursor=pointer]
+            - textbox [ref=e171]: Done
+            - combobox "Status category" [ref=e172] [cursor=pointer]:
+              - option "To Do"
+              - option "In Progress"
+              - option "Done" [selected]
+            - button "Rimuovi colonna" [ref=e173] [cursor=pointer]:
+              - img
+        - button "Aggiungi alla board" [ref=e174] [cursor=pointer]:
+          - img [ref=e175]
+          - text: Aggiungi alla board
+```

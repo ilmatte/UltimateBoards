@@ -1,0 +1,207 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: Kanban
+      - generic [ref=e5]: Board
+    - generic [ref=e6]:
+      - generic [ref=e9]: Connesso
+      - generic [ref=e10]: 2 card
+      - button "Crea Sprint" [ref=e11] [cursor=pointer]:
+        - img [ref=e12]
+        - generic [ref=e14]: Crea Sprint
+      - button "Configurazione" [ref=e15] [cursor=pointer]:
+        - img [ref=e16]
+      - button "Nuova card" [ref=e19] [cursor=pointer]:
+        - img [ref=e20]
+        - text: Nuova card
+  - generic [ref=e22]:
+    - generic [ref=e23]:
+      - generic [ref=e24]:
+        - generic [ref=e27]: Updated Col 1774304550919
+        - generic [ref=e28]: "0"
+      - generic [ref=e30]: Nessuna card
+      - button "Aggiungi card" [ref=e31] [cursor=pointer]:
+        - img [ref=e32]
+        - text: Aggiungi card
+    - generic [ref=e34]:
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - generic [ref=e39]: To Do
+          - generic [ref=e40]: "2"
+        - generic [ref=e41]:
+          - generic [ref=e42]:
+            - generic [ref=e43]:
+              - generic [ref=e44]: "#G4MIQW"
+              - generic [ref=e45]: Updated Title
+            - generic "Elimina" [ref=e48] [cursor=pointer]:
+              - img
+          - generic [ref=e49]:
+            - generic [ref=e50]:
+              - generic [ref=e51]: "#S3Z6RN"
+              - generic [ref=e52]: Card Close Test
+            - generic "Elimina" [ref=e55] [cursor=pointer]:
+              - img
+        - button "Aggiungi card" [ref=e56] [cursor=pointer]:
+          - img [ref=e57]
+          - text: Aggiungi card
+      - generic [ref=e58]:
+        - generic [ref=e59]:
+          - generic [ref=e62]: In Progress
+          - generic [ref=e63]: "0"
+        - generic [ref=e65]: Nessuna card
+        - button "Aggiungi card" [ref=e66] [cursor=pointer]:
+          - img [ref=e67]
+          - text: Aggiungi card
+      - generic [ref=e68]:
+        - generic [ref=e69]:
+          - generic [ref=e72]: Done
+          - generic [ref=e73]: "0"
+        - generic [ref=e75]: Nessuna card
+        - button "Aggiungi card" [ref=e76] [cursor=pointer]:
+          - img [ref=e77]
+          - text: Aggiungi card
+  - generic:
+    - generic:
+      - generic:
+        - generic: Nuova card
+        - button:
+          - img
+      - generic:
+        - generic:
+          - generic: Titolo *
+          - textbox "Titolo della card...": Card Edit Test
+        - generic:
+          - generic: Descrizione
+          - textbox "Descrizione opzionale..."
+        - generic:
+          - generic: Stato
+          - generic:
+            - combobox:
+              - option "Updated Col 1774304550919"
+              - option "Nuova colonna"
+              - option "To Do" [selected]
+              - option "In Progress"
+              - option "Done"
+      - generic:
+        - button "Annulla"
+        - button "Salva":
+          - generic: Salva
+  - generic [ref=e80]:
+    - generic [ref=e81]:
+      - generic [ref=e82]:
+        - generic [ref=e83]:
+          - generic [ref=e84]: "#G4MIQW"
+          - generic "Clicca per modificare" [ref=e85]: Updated Title
+        - generic [ref=e88]: To Do
+      - button [ref=e89] [cursor=pointer]:
+        - img [ref=e90]
+    - generic [ref=e94]:
+      - generic [ref=e95]: Descrizione
+      - generic "Clicca per modificare" [ref=e96]: Nessuna descrizione
+    - generic [ref=e98]:
+      - button "History" [ref=e99] [cursor=pointer]:
+        - img [ref=e100]
+        - text: History
+      - button "Info" [ref=e103] [cursor=pointer]:
+        - img [ref=e104]
+        - text: Info
+    - generic [ref=e108]:
+      - generic [ref=e109]: Informazioni
+      - generic [ref=e110]:
+        - generic [ref=e111]:
+          - generic [ref=e112]:
+            - generic [ref=e113]: Creata il
+            - generic [ref=e114]: 23 mar 2026 23:27
+          - generic [ref=e115]:
+            - generic [ref=e116]: Ultima modifica
+            - generic [ref=e117]: 23 mar 2026 23:27
+        - generic [ref=e118]:
+          - generic [ref=e119]: Sprint
+          - generic [ref=e121]: Nessuno sprint assegnato
+  - generic:
+    - generic:
+      - generic:
+        - generic: Aggiungi Sprint Goal
+        - button:
+          - img
+      - generic:
+        - generic:
+          - generic: Titolo *
+          - textbox "es. Migliorare le performance"
+        - generic:
+          - generic: Descrizione
+          - textbox "Descrizione opzionale..."
+      - generic:
+        - button "Annulla"
+        - button "Salva"
+  - generic:
+    - generic:
+      - generic:
+        - generic: Crea Sprint
+        - button:
+          - img
+      - generic:
+        - generic:
+          - generic: Nome sprint
+          - textbox "es. Sprint 1"
+        - generic:
+          - generic: Durata
+          - generic:
+            - button "Settimanale 7 giorni":
+              - text: Settimanale
+              - generic: 7 giorni
+            - button "Bisettimanale 14 giorni":
+              - text: Bisettimanale
+              - generic: 14 giorni
+            - button "Mensile 30 giorni":
+              - text: Mensile
+              - generic: 30 giorni
+        - generic:
+          - generic:
+            - generic: Data inizio
+            - textbox
+          - generic:
+            - generic: Data fine (calcolata)
+            - textbox [disabled]
+      - generic:
+        - button "Annulla"
+        - button "OK"
+  - generic:
+    - generic:
+      - generic:
+        - generic: Configurazione
+        - button:
+          - img
+      - generic:
+        - generic:
+          - generic: Aspetto
+          - generic:
+            - generic:
+              - img
+              - text: Tema chiaro
+        - generic:
+          - generic: Durata sprint predefinita
+          - generic:
+            - button "Settimanale 7 giorni":
+              - text: Settimanale
+              - generic: 7 giorni
+            - button "Bisettimanale 14 giorni":
+              - text: Bisettimanale
+              - generic: 14 giorni
+            - button "Mensile 30 giorni":
+              - text: Mensile
+              - generic: 30 giorni
+        - generic:
+          - generic: Colonne
+          - generic: Backlog
+          - button "Aggiungi al backlog":
+            - img
+            - text: Aggiungi al backlog
+          - generic: Board
+          - button "Aggiungi alla board":
+            - img
+            - text: Aggiungi alla board
+```
