@@ -310,3 +310,11 @@ if (require.main === module) {
 }
 
 module.exports = app;
+module.exports.readDB = readDB;
+module.exports.writeDB = writeDB;
+module.exports.uid = uid;
+module.exports.getLabelForStatus = getLabelForStatus;
+module.exports.labelValue = labelValue;
+module.exports.addHistory = addHistory;
+module.exports.broadcast = broadcast;
+module.exports.clients = clients;

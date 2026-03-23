@@ -7,7 +7,7 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "test": "npm run test:unit && npm run test:api && npm run test:e2e",
-    "test:unit": "jest --runInBand",
+    "test:unit": "jest --runInBand --testPathIgnorePatterns=e2e",
     "test:api": "jest --runInBand --config jest.api.config.js",
     "test:e2e": "start-server-and-test 'npm start' http://localhost:3000 'npx playwright test'"
   },
