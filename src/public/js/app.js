@@ -69,9 +69,15 @@ function render(){
     var colCards = byCol[col] || [];
     var _sv = currentSprintView || activeSprint;
     // sprint columns: only cards explicitly assigned to this sprint
-    // parking lot: cards with no sprint_id (pre-existing) or assigned to a different sprint
     var sprintCards  = _sv ? colCards.filter(function(c){ return c.sprint_id===_sv.id; }) : colCards;
-    var parkingCards = _sv ? colCards.filter(function(c){ return !c.sprint_id || c.sprint_id===_sv.id ? false : !sprints.find(function(s){ return s.id===c.sprint_id; }) || sprints.find(function(s){ return s.id===c.sprint_id; }).status==='completed'; }) : [];
+    // parking lot: cards not assigned to the current sprint
+    // FIX: cards with no sprint_id should appear in the parking lot (not disappear entirely)
+    var parkingCards = _sv ? colCards.filter(function(c){
+      if (!c.sprint_id) return true; // no sprint assignment → show in parking lot
+      if (c.sprint_id === _sv.id) return false; // belongs to the viewed sprint → not parking
+      var sp = sprints.find(function(s){ return s.id===c.sprint_id; });
+      return !sp || sp.status==='completed'; // assigned to unknown/completed sprint → parking
+    }) : [];
 
     // For backlog columns: aggregate cards from ALL backlog cols into the first backlog sidebar
     var backlogCols = columns.filter(function(c){ return c.isBacklog; });
@@ -457,7 +463,6 @@ function openDetail(id){
     var seenIds = {};
 
     // Show completed sprints only if the card was present when the sprint closed
-    // (flagged by endSprint as closed_with_sprint: true)
     (c.sprint_history || []).forEach(function(e) {
       if (seenIds[e.sprint_id]) return;
       if (!e.closed_with_sprint) return;
@@ -859,11 +864,8 @@ function renderCfgColumns() {
     row.className  = 'col-row';
     row.draggable  = true;
     row.dataset.idx = idx;
-    // Show delete control for backlog and board columns when there is more than one column overall.
-    // Keep at least one backlog and one board column by guarding delete action later.
     var canDelete = columns.length > 1;
 
-    // drag handle hint
     var grip = document.createElement('div');
     grip.style.cssText = 'width:10px;height:10px;flex-shrink:0;color:var(--subtle);display:flex;align-items:center';
     grip.innerHTML = '<svg width="8" height="12" viewBox="0 0 8 12" fill="currentColor"><circle cx="2" cy="2" r="1.2"/><circle cx="6" cy="2" r="1.2"/><circle cx="2" cy="6" r="1.2"/><circle cx="6" cy="6" r="1.2"/><circle cx="2" cy="10" r="1.2"/><circle cx="6" cy="10" r="1.2"/></svg>';
@@ -885,7 +887,6 @@ function renderCfgColumns() {
     row.appendChild(swatch);
     row.appendChild(nameInp);
 
-    // status category select for all columns
     var catSel = document.createElement('select');
     catSel.className   = 'col-cat-select';
     catSel.dataset.cat = idx;
@@ -904,7 +905,6 @@ function renderCfgColumns() {
       delBtn.className   = 'col-del-btn';
       delBtn.dataset.del = idx;
       delBtn.title       = 'Rimuovi colonna';
-      // Keep the X icon fully inside the button border.
       delBtn.innerHTML   = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="3" x2="9" y2="9"/><line x1="9" y1="3" x2="3" y2="9"/></svg>';
       row.appendChild(delBtn);
     } else {
@@ -936,9 +936,8 @@ function renderCfgColumns() {
 
       var source = columns[cfgDragId];
       var target = columns[targetIdx];
-      if (source.isBacklog !== target.isBacklog) return; // only reorder within same section
+      if (source.isBacklog !== target.isBacklog) return;
 
-      // Reorder source into target position
       var item = columns.splice(cfgDragId, 1)[0];
       var insertIdx = targetIdx;
       if (cfgDragId < targetIdx) insertIdx -= 1;
@@ -960,21 +959,17 @@ function renderCfgColumns() {
       zoneBoard.classList.remove('drag-over');
     });
 
-     // ── field events ──
     nameInp.addEventListener('input', function() {
       var idx = parseInt(nameInp.dataset.name);
       columns[idx].label = nameInp.value;
 
-      // Update board headers live without re-rendering the config UI (prevents losing focus)
       var colEl = document.querySelector('.column[data-col="'+columns[idx].id+'"] .col-title');
       if (colEl) colEl.textContent = nameInp.value;
 
-      // Early update selects (e.g. new card form) so the label stays in sync.
       populateStatusSelects();
     });
 
     nameInp.addEventListener('blur', function() {
-      // Save config only when the user finishes editing the name.
       _cfgLocalUpdate = true;
       saveConfig();
     });
@@ -1016,20 +1011,16 @@ function renderCfgColumns() {
     return row;
   }
 
-  // populate zones
   columns.forEach(function(col, idx) {
     var row  = buildRow(col, idx);
     var zone = col.isBacklog ? zoneBacklog : zoneBoard;
     zone.appendChild(row);
   });
 
-  // ── drop zones ──
   function setupZone(zone, targetIsBacklog) {
     zone.addEventListener('dragover', function(e) {
       e.preventDefault();
       if (cfgDragId === null) return;
-      var col = columns[cfgDragId];
-      // can't drop into backlog zone if it already has isBacklog==true AND we're not moving
       zone.classList.add('drag-over');
     });
     zone.addEventListener('dragleave', function(e) {
@@ -1040,8 +1031,7 @@ function renderCfgColumns() {
       zone.classList.remove('drag-over');
       if (cfgDragId === null) return;
       var col = columns[cfgDragId];
-      if (col.isBacklog === targetIsBacklog) return; // no change
-      // prevent moving last backlog column to board zone
+      if (col.isBacklog === targetIsBacklog) return;
       if (!targetIsBacklog && columns.filter(function(c){ return c.isBacklog; }).length <= 1) {
         showErr('Deve esserci almeno una colonna nel Backlog');
         return;
@@ -1119,12 +1109,10 @@ var parkingOpen  = true;
 function getActiveSprint() {
   return sprints.find(function(s){ return s.status==='active'; }) || null;
 }
-// Always keep activeSprint in sync with sprints array reference
 function syncActiveSprint() {
   activeSprint = getActiveSprint();
 }
 function getLatestSprint() {
-  // returns active sprint if present, otherwise the earliest-starting planned sprint
   var active = getActiveSprint();
   if (active) return active;
   var planned = sprints.filter(function(s){ return s.status==='planned'; });
@@ -1159,7 +1147,6 @@ function openSprintEditById(id) {
   if (sv.started_at) document.getElementById('sprintStartDate').value = toDateInputValue(new Date(sv.started_at));
   if (sv.ends_at)    document.getElementById('sprintEndDate').value   = toDateInputValue(new Date(sv.ends_at));
 
-  // populate inline goals
   var section = document.getElementById('sprintEditGoalsSection');
   var list    = document.getElementById('sprintEditGoalsList');
   var goals   = sv.goals || [];
@@ -1232,7 +1219,6 @@ async function saveSprintEdit() {
   saveBtn.textContent = '...';
 
   try {
-    // save sprint fields
     var updated = await apiFetch('PATCH', '/api/sprints/' + editingSprintId, {
       name:       name,
       duration:   selectedDur,
@@ -1240,7 +1226,6 @@ async function saveSprintEdit() {
       ends_at:    endDate   ? new Date(endDate   + 'T00:00:00').toISOString() : undefined
     });
 
-    // save modified goals in parallel
     var goalRows = document.querySelectorAll('#sprintEditGoalsList .sprint-edit-goal-row');
     var goalPatches = [];
     goalRows.forEach(function(row) {
@@ -1251,7 +1236,6 @@ async function saveSprintEdit() {
     });
     if (goalPatches.length) {
       var savedGoals = await Promise.all(goalPatches);
-      // merge updated goals back into local sprint
       var sp = sprints.find(function(s){ return s.id === editingSprintId; });
       if (sp) savedGoals.forEach(function(g){ var gi = (sp.goals||[]).findIndex(function(x){ return x.id===g.id; }); if (gi!==-1) sp.goals[gi]=g; });
     }
@@ -1259,7 +1243,6 @@ async function saveSprintEdit() {
     updated._local = true;
     var idx = sprints.findIndex(function(s){ return s.id === editingSprintId; });
     if (idx !== -1) {
-      // preserve local goals we already merged
       var localGoals = sprints[idx].goals;
       sprints[idx] = updated;
       if (localGoals && localGoals.length) sprints[idx].goals = localGoals;
@@ -1298,23 +1281,19 @@ function updateSprintEndDate() {
   document.getElementById('sprintEndDate').value = toDateInputValue(end);
 }
 function openSprintModal() {
-  // reset duration selection to configured default
   selectedDur = defaultSprintDuration || 'biweekly';
   document.querySelectorAll('#sprintBackdrop .dur-btn').forEach(function(b){
     b.classList.toggle('selected', b.dataset.dur===selectedDur);
   });
   document.getElementById('sprintName').value = 'Sprint ' + (sprints.length + 1);
-  // start date = end date of last sprint, or today if no sprints exist
   var lastSprint = sprints.length ? sprints[sprints.length-1] : null;
   var startDate  = lastSprint && lastSprint.ends_at ? new Date(lastSprint.ends_at) : new Date();
   document.getElementById('sprintStartDate').value = toDateInputValue(startDate);
   updateSprintEndDate();
-  // ensure save button is wired to create (not edit)
   document.getElementById('sprintModalTitle').textContent = 'Crea Sprint';
   var saveBtn = document.querySelector('#sprintBackdrop .btn-save');
   saveBtn.onclick = createSprint;
   editingSprintId = null;
-  // hide goals section in create mode
   document.getElementById('sprintEditGoalsSection').classList.remove('visible');
 
   document.getElementById('sprintBackdrop').classList.add('open');
@@ -1345,12 +1324,10 @@ async function createSprint() {
       ends_at:    endDate   ? new Date(endDate+'T00:00:00').toISOString()   : null,
       status:     'planned'
     });
-    // mark as locally handled so SSE doesn't double-process
     sprint._local = true;
     if (!sprints.find(function(s){ return s.id === sprint.id; })) {
       sprints.push(sprint);
     }
-    // only set as current view if no sprint is already being shown
     if (!currentSprintView) currentSprintView = sprint;
     closeSprintModal();
     renderApp();
@@ -1373,8 +1350,6 @@ async function endSprint() {
   var firstWorkflow = columns.find(function(col){ return !col.isBacklog; });
   var todoId        = firstWorkflow ? firstWorkflow.id : 'todo';
 
-  // ── mutate the object IN the sprints array (not the activeSprint reference
-  //    which may have become stale after SSE replacements) ──
   var sprintInArray = sprints.find(function(s){ return s.id === sprintId; });
   if (sprintInArray) {
     sprintInArray.status = 'completed';
@@ -1382,7 +1357,6 @@ async function endSprint() {
   }
   activeSprint = null;
 
-  // update cards locally
   var modifiedCardIds = [];
   cards.forEach(function(card) {
     if (card.sprint_id !== sprintId) return;
@@ -1391,14 +1365,12 @@ async function endSprint() {
     modifiedCardIds.push(card.id);
   });
 
-  // promote next non-completed sprint as current view
   var nextSprint = sprints.find(function(s){ return s.id !== sprintId && s.status !== 'completed'; });
   currentSprintView = nextSprint || null;
 
   renderApp();
   updateSprintBtn();
 
-  // ── persist to server in background ──
   try {
     await apiFetch('PATCH', '/api/sprints/'+sprintId, { status:'completed' });
     var patchPromises = modifiedCardIds.map(function(cardId){
@@ -1411,14 +1383,12 @@ async function endSprint() {
   }
 }
 function updateSprintBtn() {
-  // header button always opens the modal and always says "Crea Sprint"
   var btn   = document.getElementById('btnSprint');
   var label = document.getElementById('sprintBtnLabel');
   btn.style.opacity = '';
   btn.onclick = openSprintModal;
   label.textContent = 'Crea Sprint';
 
-  // update the in-sprint action button if the sprint layout is visible
   var actionBtn = document.getElementById('sprintActionBtn');
   if (!actionBtn) return;
   var sv = currentSprintView || activeSprint;
@@ -1434,14 +1404,12 @@ function updateSprintBtn() {
   }
 }
 async function activateSprint(sprint) {
-  // set state eagerly before any await so SSE race doesn't reset it
   sprint.status = 'active';
   activeSprint  = sprint;
   sprints.forEach(function(s){ if(s.id !== sprint.id && s.status==='active') s.status='completed'; });
   renderApp();
   updateSprintBtn();
 
-  // persist to server (SSE events from these will be ignored via _local flag)
   try {
     for (var i=0; i<sprints.length; i++) {
       if (sprints[i].id !== sprint.id && sprints[i].status==='completed') {
@@ -1480,7 +1448,6 @@ function renderClassicLayout(container) {
   layout.className = 'app-layout';
   container.appendChild(layout);
 
-  // Backlog sidebar — always present
   var sidebar = document.createElement('div');
   sidebar.className = 'backlog-sidebar column';
   sidebar.dataset.col = backlogCol.id;
@@ -1499,7 +1466,6 @@ function renderClassicLayout(container) {
   sidebar.addEventListener('click', function(e){ var b=e.target.closest('[data-add-col]'); if(b) openModal(b.dataset.addCol); });
   layout.appendChild(sidebar);
 
-  // Board columns area
   var boardWrap = document.createElement('div');
   boardWrap.className = 'sprint-main';
   var board = document.createElement('div');
@@ -1521,7 +1487,6 @@ function renderSprintLayout(container, displaySprint) {
   layout.className = 'app-layout';
   container.appendChild(layout);
 
-  // ── Backlog sidebar (aggregates all isBacklog columns — always visible) ──
   var backlogCols = columns.filter(function(c){ return c.isBacklog; });
   var backlogCol  = backlogCols[0] || {id:'backlog', label:'Backlog', color:'#9b7fe8', isBacklog:true};
   var sidebar = document.createElement('div');
@@ -1542,12 +1507,10 @@ function renderSprintLayout(container, displaySprint) {
   sidebar.addEventListener('click', function(e){ var b=e.target.closest('[data-add-col]'); if(b) openModal(b.dataset.addCol); });
   layout.appendChild(sidebar);
 
-  // ── Sprint main ──
   var main = document.createElement('div');
   main.className = 'sprint-main';
   layout.appendChild(main);
 
-  // sprint header
   var daysLeft = Math.ceil((new Date(displaySprint.ends_at) - new Date()) / (1000*60*60*24));
   var durLabels = {weekly:'7 giorni', biweekly:'14 giorni', monthly:'30 giorni'};
   var hdr = document.createElement('div');
@@ -1566,11 +1529,9 @@ function renderSprintLayout(container, displaySprint) {
     '</div>';
   main.appendChild(hdr);
 
-  // sprint goals
   var goalsAreaEl = buildGoalsArea(displaySprint.id);
   if (goalsAreaEl) main.appendChild(goalsAreaEl);
 
-  // sprint columns
   var sprintCols = columns.filter(function(c){ return !c.isBacklog; });
   var colsArea = document.createElement('div');
   colsArea.className = 'sprint-columns';
@@ -1620,12 +1581,10 @@ function renderSprintLayout(container, displaySprint) {
       var isOpen    = !!expandedFutures[fs.id];
       var dotColor  = fs.status==='active' ? 'var(--accent)' : 'var(--prog)';
       var durLabel  = durLabelsShort[fs.duration] || '';
-      var cardCount = cards.filter(function(card){ return card.sprint_id===fs.id; }).length;
 
       var wrapper = document.createElement('div');
       wrapper.className = 'sprint-row-expanded';
 
-      // header row (always visible, click to toggle)
       var hd = document.createElement('div');
       hd.className = 'sprint-row-hd';
       hd.innerHTML =
@@ -1639,15 +1598,13 @@ function renderSprintLayout(container, displaySprint) {
         '</button>' +
         '<div class="sprint-row-chevron'+(isOpen?' open':'')+'"><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="1,1 6,7 11,1"/></svg></div>';
 
-      // edit button: open sprint edit modal for this sprint
       (function(sprintId){
         hd.querySelector('.fs-edit-btn').addEventListener('click', function(e){
-          e.stopPropagation(); // prevent row toggle
+          e.stopPropagation();
           openSprintEditById(sprintId);
         });
       })(fs.id);
 
-      // goals area (inside expanded row, hidden when collapsed)
       var goalsWrap = document.createElement('div');
       goalsWrap.style.display = isOpen ? '' : 'none';
       goalsWrap.style.borderTop = '1px solid var(--border)';
@@ -1657,25 +1614,22 @@ function renderSprintLayout(container, displaySprint) {
         if (ga) goalsWrap.appendChild(ga);
       })(fs.id);
 
-      // columns area (shown when expanded)
       var colsWrap = document.createElement('div');
       colsWrap.className = 'sprint-row-cols';
       colsWrap.style.display = isOpen ? '' : 'none';
 
       sprintCols.forEach(function(col) {
-        var isTodo    = col.id === sprintCols[0].id; // first workflow col is interactive
+        var isTodo    = col.id === sprintCols[0].id;
         var colCards  = cards.filter(function(card){ return card.sprint_id===fs.id && card.status===col.id; });
 
         var colEl = document.createElement('div');
         colEl.className = 'sprint-row-col';
         colEl.style.setProperty('--col-accent', col.color);
-        // tag the todo col so global drag-end cleanup works
         if (isTodo) {
           colEl.dataset.futureSprint = fs.id;
           colEl.dataset.col = col.id;
         }
 
-        // header
         colEl.innerHTML =
           '<div class="col-head">' +
             '<div class="col-label"><div class="dot" style="background:'+col.color+'"></div><span class="col-title">'+esc(col.label)+'</span></div>' +
@@ -1685,7 +1639,6 @@ function renderSprintLayout(container, displaySprint) {
 
         var colList = colEl.querySelector('.cards-list');
 
-        // populate cards
         if (colCards.length === 0) {
           colList.innerHTML = '<div class="empty" id="fsemp-'+fs.id+'-'+col.id+'">Nessuna card</div>';
         } else {
@@ -1711,7 +1664,6 @@ function renderSprintLayout(container, displaySprint) {
           });
         }
 
-        // make todo col a drop target + add button
         if (isTodo) {
           (function(fsId, colId) {
             colEl.addEventListener('dragover', function(e){
@@ -1744,7 +1696,6 @@ function renderSprintLayout(container, displaySprint) {
           })(fs.id, col.id);
         }
 
-        // add-card button only on todo col
         if (isTodo) {
           (function(fsId, colId){
             var btn = document.createElement('button');
@@ -1797,7 +1748,6 @@ function renderSprintLayout(container, displaySprint) {
     '</div>';
   main.appendChild(parking);
 
-  // build parking columns
   var pcInner = parking.querySelector('#parkingColsInner');
   sprintCols.forEach(function(col) {
     var el = document.createElement('div');
@@ -1837,13 +1787,6 @@ function toggleParking() {
   if (chevron) { if(parkingOpen) chevron.classList.add('open'); else chevron.classList.remove('open'); }
 }
 
-// ── OVERRIDE renderBoard for classic layout ───────────────────────────
-var _origRenderBoard = null; // set after renderBoard is defined
-
-// ── OVERRIDE render() to handle sprint / parking ─────────────────────
-var _origRender = null;
-
-
 // ── SPRINT GOALS ──────────────────────────────────────────────────────
 var goalModalSprintId = null;
 var goalModalEditId   = null;
@@ -1856,7 +1799,6 @@ function openGoalModal(sprintId, editGoal) {
   document.getElementById('goalTitle').value = editGoal ? editGoal.title : '';
   document.getElementById('goalDesc').value  = editGoal ? (editGoal.description||'') : '';
 
-  // populate associated cards section (edit only)
   var section = document.getElementById('goalModalCardsSection');
   var list    = document.getElementById('goalModalCardsList');
   if (editGoal && section && list) {
@@ -1882,7 +1824,6 @@ function openGoalModal(sprintId, editGoal) {
           unlink.addEventListener('click', function(e){
             e.stopPropagation();
             disassociateCardFromGoal(cardId, editGoal.id, sprintId);
-            // remove row from modal list immediately
             row.remove();
             if (list.children.length === 0) {
               list.innerHTML = '<div class="goal-assoc-empty" style="padding:10px">Nessuna card associata</div>';
@@ -1893,7 +1834,6 @@ function openGoalModal(sprintId, editGoal) {
         row.appendChild(unlink);
         list.appendChild(row);
       });
-      // remove border from last row
       if (list.lastElementChild) list.lastElementChild.style.borderBottom = 'none';
     }
   } else if (section) {
@@ -1947,7 +1887,6 @@ async function saveGoal() {
 async function deleteGoal(sprintId, goalId) {
   if (!confirm('Eliminare questo sprint goal?')) return;
   try {
-    // mutate locally first, mark _local so SSE skips re-render
     var sp = sprints.find(function(s){ return s.id===sprintId; });
     if (sp) {
       sp._local = true;
@@ -1961,7 +1900,6 @@ async function deleteGoal(sprintId, goalId) {
   } catch(err) { showErr('Errore eliminazione goal: '+err.message); }
 }
 
-// drag-to-goal drop handler
 async function onDropToGoal(e, goalId, sprintId) {
   e.preventDefault();
   e.stopPropagation();
@@ -1973,11 +1911,10 @@ async function onDropToGoal(e, goalId, sprintId) {
   if (!card.goal_ids) card.goal_ids = [];
   var idx = card.goal_ids.indexOf(goalId);
   if (idx !== -1) {
-    card.goal_ids.splice(idx, 1); // toggle off
+    card.goal_ids.splice(idx, 1);
   } else {
-    card.goal_ids.push(goalId);   // associate
+    card.goal_ids.push(goalId);
   }
-  // do NOT change card.status — card stays in its column
   render();
   renderGoalsArea(sprintId);
   try {
@@ -1990,13 +1927,12 @@ function buildGoalsArea(sprintId) {
   var sp = sprints.find(function(s){ return s.id===sprintId; });
   if (!sp) return null;
   var goals = sp.goals || [];
-  var isOpen = goalsAreaOpen[sprintId] !== false; // default open
+  var isOpen = goalsAreaOpen[sprintId] !== false;
 
   var area = document.createElement('div');
   area.className = 'sprint-goals-area';
   area.id = 'goals-area-'+sprintId;
 
-  // collapsible bar
   var bar = document.createElement('div');
   bar.className = 'sprint-goals-bar';
   bar.style.marginBottom = isOpen ? '8px' : '0';
@@ -2074,7 +2010,6 @@ function buildGoalCard(goal, sprintId) {
   var hd = document.createElement('div');
   hd.className = 'goal-card-hd';
 
-  // build inline action buttons as DOM nodes to avoid quote-escaping issues
   var hdActions = document.createElement('div');
   hdActions.className = 'goal-card-hd-actions';
 
@@ -2113,7 +2048,6 @@ function buildGoalCard(goal, sprintId) {
   hd.appendChild(hdActions);
   hd.appendChild(countEl);
 
-  // ── Expandable body (description + card list with unlink) ──
   var body = document.createElement('div');
   body.className = 'goal-expanded-body';
 
@@ -2159,7 +2093,6 @@ function buildGoalCard(goal, sprintId) {
     });
   }
 
-  // click on header: accordion — close siblings, toggle self
   hd.addEventListener('click', function(){
     var isOpening = !body.classList.contains('visible');
     if (isOpening) {
@@ -2175,7 +2108,6 @@ function buildGoalCard(goal, sprintId) {
     }
   });
 
-  // drag-over / drop: only highlight border, body stays collapsed
   gc.addEventListener('dragover', function(e){
     e.preventDefault();
     var dragCard = cards.find(function(x){ return x.id===dragId; });
