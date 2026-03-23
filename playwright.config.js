@@ -1,7 +1,7 @@
 const { defineConfig } = require('@playwright/test');
 
 module.exports = defineConfig({
-  testDir: 'tests/e2e',
+  testDir: 'e2e',
   timeout: 30000,
   expect: { timeout: 5000 },
   fullyParallel: true,
@@ -11,6 +11,12 @@ module.exports = defineConfig({
       use: { browserName: 'chromium' }
     }
   ],
+  webServer: {
+    command: 'npm start',
+    url: 'http://localhost:3000',
+    reuseExistingServer: true,
+    timeout: 30 * 1000,
+  },
   use: {
     baseURL: 'http://localhost:3000',
     headless: true,
