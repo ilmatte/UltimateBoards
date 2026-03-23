@@ -307,10 +307,12 @@ app.post('/api/reset', function(req,res){
   db.cards = [];
   db.history = {};
   db.sprints = [];
+  db.config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));  // Reset config to defaults
   writeDB(db);
-  // Notify all clients to delete all cards (force reload)
+  // Notify all clients to delete all cards and reload config
   clients.forEach(function(client) {
     client.write('event: delete\ndata: {"id":"all"}\n\n');
+    client.write('event: config\ndata: '+JSON.stringify(db.config)+'\n\n');
   });
   res.json({ok:true, message:'Database resettato'});
 });

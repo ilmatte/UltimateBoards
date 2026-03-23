@@ -689,6 +689,7 @@ async function saveInlineEdit() {
       cards[idx].title = title;
       cards[idx].description = desc;
       cards[idx].status = status;
+      render();
       openDetail(detailCardId);
     }
   } catch(err) {

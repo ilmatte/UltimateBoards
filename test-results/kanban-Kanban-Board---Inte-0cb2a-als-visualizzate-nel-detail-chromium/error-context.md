@@ -8,7 +8,7 @@
       - generic [ref=e5]: Board
     - generic [ref=e6]:
       - generic [ref=e9]: Connesso
-      - generic [ref=e10]: 1 card
+      - generic [ref=e10]: 6 card
       - button "Crea Sprint" [ref=e11] [cursor=pointer]:
         - img [ref=e12]
         - generic [ref=e14]: Crea Sprint
@@ -20,42 +20,76 @@
   - generic [ref=e22]:
     - generic [ref=e23]:
       - generic [ref=e24]:
-        - generic [ref=e27]: Updated Col 1774304887769
+        - generic [ref=e27]: Updated Col 1774307056111
         - generic [ref=e28]: "0"
       - generic [ref=e30]: Nessuna card
       - button "Aggiungi card" [ref=e31] [cursor=pointer]:
         - img [ref=e32]
         - text: Aggiungi card
-    - generic [ref=e34]:
-      - generic [ref=e35]:
-        - generic [ref=e36]:
-          - generic [ref=e39]: To Do
-          - generic [ref=e40]: "1"
-        - generic [ref=e42]:
-          - generic [ref=e43]:
-            - generic [ref=e44]: "#YD4GTL"
-            - generic [ref=e45]: Info Panel Test
-          - generic "Elimina" [ref=e48] [cursor=pointer]:
-            - img
-        - button "Aggiungi card" [ref=e49] [cursor=pointer]:
+    - generic [ref=e33]:
+      - generic [ref=e34]:
+        - generic [ref=e35]:
+          - generic [ref=e38]: Sprint pianificato
+          - generic [ref=e39]: Test Sprint Layout
+          - generic [ref=e40]: 7 giorni · Scaduto
+        - generic [ref=e41]:
+          - button "Modifica sprint" [ref=e42] [cursor=pointer]:
+            - img [ref=e43]
+          - button "Avvia Sprint" [ref=e45] [cursor=pointer]
+      - generic [ref=e46]:
+        - generic [ref=e47] [cursor=pointer]:
+          - generic [ref=e48]: Sprint Goals
           - img [ref=e50]
-          - text: Aggiungi card
-      - generic [ref=e51]:
-        - generic [ref=e52]:
-          - generic [ref=e55]: In Progress
-          - generic [ref=e56]: "0"
-        - generic [ref=e58]: Nessuna card
-        - button "Aggiungi card" [ref=e59] [cursor=pointer]:
-          - img [ref=e60]
-          - text: Aggiungi card
-      - generic [ref=e61]:
-        - generic [ref=e62]:
-          - generic [ref=e65]: Done
-          - generic [ref=e66]: "0"
-        - generic [ref=e68]: Nessuna card
-        - button "Aggiungi card" [ref=e69] [cursor=pointer]:
-          - img [ref=e70]
-          - text: Aggiungi card
+          - button "Aggiungi goal" [ref=e52]:
+            - img [ref=e53]
+            - text: Aggiungi goal
+        - generic [ref=e55]: Nessun goal definito
+      - generic [ref=e56]:
+        - generic [ref=e57]:
+          - generic [ref=e58]:
+            - generic [ref=e61]: To Do
+            - generic [ref=e62]: "0"
+          - generic [ref=e64]: Nessuna card
+          - button "Aggiungi card" [ref=e65] [cursor=pointer]:
+            - img [ref=e66]
+            - text: Aggiungi card
+        - generic [ref=e67]:
+          - generic [ref=e68]:
+            - generic [ref=e71]: In Progress
+            - generic [ref=e72]: "0"
+          - generic [ref=e74]: Nessuna card
+          - button "Aggiungi card" [ref=e75] [cursor=pointer]:
+            - img [ref=e76]
+            - text: Aggiungi card
+        - generic [ref=e77]:
+          - generic [ref=e78]:
+            - generic [ref=e81]: Done
+            - generic [ref=e82]: "0"
+          - generic [ref=e84]: Nessuna card
+          - button "Aggiungi card" [ref=e85] [cursor=pointer]:
+            - img [ref=e86]
+            - text: Aggiungi card
+      - generic [ref=e87]:
+        - generic [ref=e88] [cursor=pointer]:
+          - generic [ref=e89]: Non assegnate allo sprint
+          - generic [ref=e90]: "6"
+          - img [ref=e92]
+        - generic [ref=e95]:
+          - generic [ref=e96]:
+            - generic [ref=e97]:
+              - generic [ref=e100]: To Do
+              - generic [ref=e101]: "0"
+            - generic [ref=e103]: Nessuna card
+          - generic [ref=e104]:
+            - generic [ref=e105]:
+              - generic [ref=e108]: In Progress
+              - generic [ref=e109]: "0"
+            - generic [ref=e111]: Nessuna card
+          - generic [ref=e112]:
+            - generic [ref=e113]:
+              - generic [ref=e116]: Done
+              - generic [ref=e117]: "0"
+            - generic [ref=e119]: Nessuna card
   - generic:
     - generic:
       - generic:
@@ -65,18 +99,29 @@
       - generic:
         - generic:
           - generic: Titolo *
-          - textbox "Titolo della card..."
+          - textbox "Titolo della card...": Goals Test Card
         - generic:
           - generic: Descrizione
-          - textbox "Descrizione opzionale..."
+          - textbox "Descrizione opzionale...": Test description
         - generic:
           - generic: Stato
           - generic:
             - combobox:
-              - option "Updated Col 1774304887769" [selected]
+              - option "Updated Col 1774307056111"
               - option "Nuova colonna"
               - option "Nuova colonna"
-              - option "To Do"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "To Do" [selected]
               - option "In Progress"
               - option "Done"
       - generic:

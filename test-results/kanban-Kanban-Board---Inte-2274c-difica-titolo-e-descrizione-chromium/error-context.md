@@ -8,7 +8,7 @@
       - generic [ref=e5]: Board
     - generic [ref=e6]:
       - generic [ref=e9]: Connesso
-      - generic [ref=e10]: 2 card
+      - generic [ref=e10]: 4 card
       - button "Crea Sprint" [ref=e11] [cursor=pointer]:
         - img [ref=e12]
         - generic [ref=e14]: Crea Sprint
@@ -20,49 +20,76 @@
   - generic [ref=e22]:
     - generic [ref=e23]:
       - generic [ref=e24]:
-        - generic [ref=e27]: Updated Col 1774304550919
+        - generic [ref=e27]: Updated Col 1774307056111
         - generic [ref=e28]: "0"
       - generic [ref=e30]: Nessuna card
       - button "Aggiungi card" [ref=e31] [cursor=pointer]:
         - img [ref=e32]
         - text: Aggiungi card
-    - generic [ref=e34]:
-      - generic [ref=e35]:
-        - generic [ref=e36]:
-          - generic [ref=e39]: To Do
-          - generic [ref=e40]: "2"
+    - generic [ref=e33]:
+      - generic [ref=e34]:
+        - generic [ref=e35]:
+          - generic [ref=e38]: Sprint pianificato
+          - generic [ref=e39]: Sprint di Test
+          - generic [ref=e40]: 7 giorni · Scaduto
         - generic [ref=e41]:
-          - generic [ref=e42]:
-            - generic [ref=e43]:
-              - generic [ref=e44]: "#G4MIQW"
-              - generic [ref=e45]: Updated Title
-            - generic "Elimina" [ref=e48] [cursor=pointer]:
-              - img
-          - generic [ref=e49]:
-            - generic [ref=e50]:
-              - generic [ref=e51]: "#S3Z6RN"
-              - generic [ref=e52]: Card Close Test
-            - generic "Elimina" [ref=e55] [cursor=pointer]:
-              - img
-        - button "Aggiungi card" [ref=e56] [cursor=pointer]:
-          - img [ref=e57]
-          - text: Aggiungi card
-      - generic [ref=e58]:
-        - generic [ref=e59]:
-          - generic [ref=e62]: In Progress
-          - generic [ref=e63]: "0"
-        - generic [ref=e65]: Nessuna card
-        - button "Aggiungi card" [ref=e66] [cursor=pointer]:
-          - img [ref=e67]
-          - text: Aggiungi card
-      - generic [ref=e68]:
-        - generic [ref=e69]:
-          - generic [ref=e72]: Done
-          - generic [ref=e73]: "0"
-        - generic [ref=e75]: Nessuna card
-        - button "Aggiungi card" [ref=e76] [cursor=pointer]:
-          - img [ref=e77]
-          - text: Aggiungi card
+          - button "Modifica sprint" [ref=e42] [cursor=pointer]:
+            - img [ref=e43]
+          - button "Avvia Sprint" [ref=e45] [cursor=pointer]
+      - generic [ref=e46]:
+        - generic [ref=e47] [cursor=pointer]:
+          - generic [ref=e48]: Sprint Goals
+          - img [ref=e50]
+          - button "Aggiungi goal" [ref=e52]:
+            - img [ref=e53]
+            - text: Aggiungi goal
+        - generic [ref=e55]: Nessun goal definito
+      - generic [ref=e56]:
+        - generic [ref=e57]:
+          - generic [ref=e58]:
+            - generic [ref=e61]: To Do
+            - generic [ref=e62]: "0"
+          - generic [ref=e64]: Nessuna card
+          - button "Aggiungi card" [ref=e65] [cursor=pointer]:
+            - img [ref=e66]
+            - text: Aggiungi card
+        - generic [ref=e67]:
+          - generic [ref=e68]:
+            - generic [ref=e71]: In Progress
+            - generic [ref=e72]: "0"
+          - generic [ref=e74]: Nessuna card
+          - button "Aggiungi card" [ref=e75] [cursor=pointer]:
+            - img [ref=e76]
+            - text: Aggiungi card
+        - generic [ref=e77]:
+          - generic [ref=e78]:
+            - generic [ref=e81]: Done
+            - generic [ref=e82]: "0"
+          - generic [ref=e84]: Nessuna card
+          - button "Aggiungi card" [ref=e85] [cursor=pointer]:
+            - img [ref=e86]
+            - text: Aggiungi card
+      - generic [ref=e87]:
+        - generic [ref=e88] [cursor=pointer]:
+          - generic [ref=e89]: Non assegnate allo sprint
+          - generic [ref=e90]: "4"
+          - img [ref=e92]
+        - generic [ref=e95]:
+          - generic [ref=e96]:
+            - generic [ref=e97]:
+              - generic [ref=e100]: To Do
+              - generic [ref=e101]: "0"
+            - generic [ref=e103]: Nessuna card
+          - generic [ref=e104]:
+            - generic [ref=e105]:
+              - generic [ref=e108]: In Progress
+              - generic [ref=e109]: "0"
+            - generic [ref=e111]: Nessuna card
+          - generic [ref=e112]:
+            - generic [ref=e113]:
+              - generic [ref=e116]: Done
+              - generic [ref=e117]: "0"
+            - generic [ref=e119]: Nessuna card
   - generic:
     - generic:
       - generic:
@@ -80,7 +107,18 @@
           - generic: Stato
           - generic:
             - combobox:
-              - option "Updated Col 1774304550919"
+              - option "Updated Col 1774307056111"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
+              - option "Nuova colonna"
               - option "Nuova colonna"
               - option "To Do" [selected]
               - option "In Progress"
@@ -89,38 +127,55 @@
         - button "Annulla"
         - button "Salva":
           - generic: Salva
-  - generic [ref=e80]:
-    - generic [ref=e81]:
-      - generic [ref=e82]:
-        - generic [ref=e83]:
-          - generic [ref=e84]: "#G4MIQW"
-          - generic "Clicca per modificare" [ref=e85]: Updated Title
-        - generic [ref=e88]: To Do
-      - button [ref=e89] [cursor=pointer]:
-        - img [ref=e90]
-    - generic [ref=e94]:
-      - generic [ref=e95]: Descrizione
-      - generic "Clicca per modificare" [ref=e96]: Nessuna descrizione
-    - generic [ref=e98]:
-      - button "History" [ref=e99] [cursor=pointer]:
-        - img [ref=e100]
-        - text: History
-      - button "Info" [ref=e103] [cursor=pointer]:
-        - img [ref=e104]
-        - text: Info
-    - generic [ref=e108]:
-      - generic [ref=e109]: Informazioni
-      - generic [ref=e110]:
-        - generic [ref=e111]:
-          - generic [ref=e112]:
-            - generic [ref=e113]: Creata il
-            - generic [ref=e114]: 23 mar 2026 23:27
-          - generic [ref=e115]:
-            - generic [ref=e116]: Ultima modifica
-            - generic [ref=e117]: 23 mar 2026 23:27
-        - generic [ref=e118]:
-          - generic [ref=e119]: Sprint
-          - generic [ref=e121]: Nessuno sprint assegnato
+  - generic [ref=e122]:
+    - generic [ref=e123]:
+      - generic [ref=e124]:
+        - generic [ref=e125]:
+          - generic [ref=e126]: "#0KGJ74"
+          - textbox [ref=e127]: Updated Title
+        - generic [ref=e130]: To Do
+      - button [ref=e131] [cursor=pointer]:
+        - img [ref=e132]
+    - generic [ref=e136]:
+      - generic [ref=e137]: Descrizione
+      - textbox [ref=e138]
+    - generic [ref=e139]:
+      - generic [ref=e140]:
+        - generic [ref=e141]: Stato
+        - combobox [ref=e143]:
+          - option "Updated Col 1774307056111"
+          - option "Nuova colonna"
+          - option "Nuova colonna"
+          - option "Nuova colonna"
+          - option "Nuova colonna"
+          - option "Nuova colonna"
+          - option "Nuova colonna"
+          - option "Nuova colonna"
+          - option "Nuova colonna"
+          - option "Nuova colonna"
+          - option "Nuova colonna"
+          - option "Nuova colonna"
+          - option "Nuova colonna"
+          - option "To Do" [selected]
+          - option "In Progress"
+          - option "Done"
+      - generic [ref=e144]:
+        - button "Annulla" [ref=e145] [cursor=pointer]
+        - button "Salva" [ref=e146] [cursor=pointer]:
+          - generic [ref=e147]: Salva
+    - generic [ref=e149]:
+      - generic [ref=e150]: Informazioni
+      - generic [ref=e151]:
+        - generic [ref=e152]:
+          - generic [ref=e153]:
+            - generic [ref=e154]: Creata il
+            - generic [ref=e155]: 24 mar 2026 00:12
+          - generic [ref=e156]:
+            - generic [ref=e157]: Ultima modifica
+            - generic [ref=e158]: 24 mar 2026 00:12
+        - generic [ref=e159]:
+          - generic [ref=e160]: Sprint
+          - generic [ref=e162]: Nessuno sprint assegnato
   - generic:
     - generic:
       - generic:
